@@ -7,13 +7,53 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
   <link rel="stylesheet" href="pink-theme.css" />
   <style>
-    #map { height: 80vh; width: 100%; margin: 2em auto; }
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    #map-container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+    #map-frame {
+      width: 100vw;
+      height: 100vh;
+      border: none;
+      display: block;
+    }
+    #map-title {
+      position: absolute;
+      top: 1em;
+      left: 1.5em;
+      transform: none;
+      background: rgba(255, 228, 240, 0.85);
+      color: #a8326e;
+      padding: 0.5em 1.2em;
+      border-radius: 0.7em;
+      font-size: 1.3em;
+      z-index: 10;
+      transition: top 0.4s, font-size 0.4s, background 0.4s, left 0.4s, padding 0.4s;
+      box-shadow: 0 2px 16px #f7b6d2;
+    }
+    #map-title.scrolled {
+      top: 0.5em;
+      left: 1em;
+      font-size: 1em;
+      background: rgba(255, 228, 240, 0.7);
+      padding: 0.3em 0.8em;
+    }
   </style>
 </head>
 <body>
-  <h1>Fire Hydrants and Watersheds of Corvallis</h1>
-  <div style="max-width: 600px; margin: 2em auto;">
-    <iframe width="100%" height="600px" src="https://api.mapbox.com/styles/v1/creeljada/cmm5dtemo006o01su1wuj08xe.html?title=copy&access_token=pk.eyJ1IjoiY3JlZWxqYWRhIiwiYSI6ImNtbTJjbmg5dDA1cGIycnE3N3BvanlwYm4ifQ.aJ1x0inHYRG8G3uyrPqLJA&zoomwheel=true&fresh=true#8.76/44.5122/-123.3476" title="Untitled" style="border:none; display:block;"></iframe>
+  <div id="map-container">
+    <h1 id="map-title">Fire Hydrants and Watersheds of Corvallis</h1>
+    <iframe id="map-frame" src="https://api.mapbox.com/styles/v1/creeljada/cmm5dtemo006o01su1wuj08xe.html?title=copy&access_token=pk.eyJ1IjoiY3JlZWxqYWRhIiwiYSI6ImNtbTJjbmg5dDA1cGIycnE3N3BvanlwYm4ifQ.aJ1x0inHYRG8G3uyrPqLJA&zoomwheel=true&fresh=true#8.76/44.5122/-123.3476" title="Untitled"></iframe>
   </div>
+  <script src="script.js"></script>
 </body>
 </html>
