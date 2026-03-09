@@ -1,0 +1,24 @@
+/* Pink theme for Lab4 map */
+body {
+  background: #ffe4f0;
+  color: #a8326e;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+#map {
+  border: 3px solid #e75480;
+  box-shadow: 0 0 16px #f7b6d2;
+}
+.leaflet-popup-content-wrapper {
+  background: #fff0f6;
+  color: #a8326e;
+  border-radius: 8px;
+}
+.leaflet-control {
+  background: #f7b6d2 !important;
+  color: #a8326e !important;
+  border-radius: 6px !important;
+}
+.leaflet-bar a, .leaflet-bar a:hover {
+  background: #f7b6d2 !important;
+  color: #a8326e !important;
+}
